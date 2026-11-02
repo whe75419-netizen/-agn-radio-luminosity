@@ -38,7 +38,8 @@ if os.environ.get('AGN_NO_PROXY'):
     os.environ['no_proxy'] = os.environ['AGN_NO_PROXY']
 
 # Warnings remain visible, including poorly conditioned fits.
-cosmo = FlatLambdaCDM(H0=70, Om0=0.3)
+# 平直 ΛCDM：H0=67.4 km/s/Mpc，Ωm=0.315，忽略辐射项
+cosmo = FlatLambdaCDM(H0=67.4, Om0=0.315, Tcmb0=0)
 LUMINOSITY_COLUMN = 'L_v_6GHz/10^20 erg·s^-1·Hz^-1'
 
 def get_agn_name_list(limit=200):
